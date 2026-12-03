@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wordly — English Learning</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--blue:#4A90E2;--navy:#17365D;--bg:#F6F8FC;--soft:#EDF4FC;--text:#34445A;--muted:#8997A9;--line:#E9EEF5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1180px;margin:auto;padding:25px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:43px;height:43px;background:var(--blue);color:white;display:grid;place-items:center;border-radius:14px;font:800 23px Manrope}
+.brand h1{font:800 23px Manrope;color:var(--navy);margin:0}
+.brand p{font-size:10px;letter-spacing:1.3px;color:var(--muted);margin:2px 0 0}
+.header-note{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:205px 1fr;gap:23px}
+.sidebar{background:white;border:1px solid var(--line);border-radius:18px;padding:14px;height:max-content;position:sticky;top:15px}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#A5B0BF;font-weight:800;margin:15px 10px 8px}
+.nav-btn{display:block;width:100%;border:0;background:transparent;color:#78889D;text-align:left;padding:11px 12px;border-radius:10px;margin:3px 0;font-size:12px;font-weight:600}
+.nav-btn span{display:inline-block;width:27px}
+.nav-btn:hover,.nav-btn.active{background:var(--soft);color:var(--navy)}
+main{min-width:0}
+.panel{display:none}
+.panel.active{display:block}
+.hero{background:linear-gradient(115deg,#17365D,#3C80C5);padding:30px;border-radius:20px;color:white;position:relative;overflow:hidden;margin-bottom:19px}
+.hero:after{content:"W";position:absolute;right:35px;top:-58px;font:800 210px Manrope;color:#FFFFFF12}
+.hero h2{font:700 25px Manrope;margin:0 0 10px;position:relative;z-index:1}
+.hero p{font-size:13px;color:#DCEBFA;margin:0 0 20px;position:relative;z-index:1}
+.hero button{background:white;border:0;color:var(--navy);padding:11px 17px;border-radius:9px;font-size:12px;font-weight:700;position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat small{font-size:11px;color:var(--muted)}
+.stat strong{display:block;font:700 23px Manrope;color:var(--navy);margin-top:7px}
+.heading{display:flex;align-items:center;justify-content:space-between;margin:24px 0 13px}
+.heading h2{font:700 17px Manrope;color:var(--navy);margin:0}
+.heading small{font-size:11px;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feature{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;cursor:pointer}
+.feature:hover{border-color:#B7D5F3}
+.feature .symbol{font-size:20px;color:var(--blue);margin-bottom:12px}
+.feature b{display:block;font-size:13px;color:var(--navy)}
+.feature p{font-size:11px;color:var(--muted);line-height:1.6;margin:6px 0 0}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:23px}
+.card h2{font:700 20px Manrope;color:var(--navy);margin:0 0 6px}
+.subtitle{font-size:12px;color:var(--muted);margin:0 0 20px;line-height:1.7}
+.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+input,select{border:1px solid var(--line);border-radius:10px;background:#FBFCFE;padding:11px 12px;color:var(--text);outline:none;font-size:12px}
+input:focus,select:focus{border-color:var(--blue)}
+.toolbar input{flex:1;min-width:150px}
+.word-list{display:flex;flex-direction:column}
+.word{display:flex;align-items:center;justify-content:space-between;padding:13px 9px;border-bottom:1px solid #F0F3F7;gap:10px}
+.word:last-child{border-bottom:0}
+.word b{display:block;font-size:13px;color:var(--navy)}
+.word small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.word button,.listen-btn{border:0;background:var(--soft);color:#397FC4;border-radius:9px;padding:8px 11px;font-size:12px}
+.flashcard{background:#F4F8FD;border:1px solid #E4EDF8;border-radius:16px;padding:38px 15px;text-align:center;margin:15px 0}
+.big-word{font:700 30px Manrope;color:var(--navy)}
+.flashcard p{font-size:12px;color:var(--muted)}
+.flashcard h3{font-size:16px;color:var(--blue)}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.primary,.secondary{border:0;border-radius:9px;padding:11px 15px;font-size:12px;font-weight:700}
+.primary{background:var(--blue);color:white}
+.secondary{background:var(--soft);color:var(--navy)}
+.lesson{border-bottom:1px solid var(--line);padding:15px 3px}
+.lesson:last-child{border:0}
+.lesson b{font-size:13px;color:var(--navy)}
+.lesson p{font-size:12px;color:var(--muted);line-height:1.8}
+.conversation{background:#F6F9FD;border-radius:11px;padding:14px;font-size:12px;line-height:2;margin-top:10px}
+.conversation strong{color:#347FC5}
+.quiz-box{background:#F6F9FD;border-radius:15px;padding:19px}
+.quiz-box h3{font:700 20px Manrope;color:var(--navy)}
+.option{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:9px;padding:12px;margin:7px 0;font-size:12px;color:var(--text)}
+.option:hover{border-color:var(--blue)}
+.result{font-size:12px;font-weight:700;margin-top:13px}
+.track{height:8px;background:#EAF0F6;border-radius:20px;overflow:hidden;margin:12px 0}
+.fill{height:100%;background:var(--blue);width:0;transition:.3s}
+footer{text-align:center;font-size:11px;color:#A0ACBA;padding:30px}
+@media(max-width:700px){
+.app{padding:14px}.layout{grid-template-columns:1fr;gap:15px}
+.sidebar{position:static;display:flex;overflow-x:auto;gap:3px;padding:7px}
+.nav-label{display:none}.nav-btn{white-space:nowrap;width:auto;padding:10px}
+.nav-btn span{width:auto;margin-right:5px}.header-note{display:none}
+.hero{padding:24px}.hero h2{font-size:21px}.hero:after{right:0;font-size:150px}
+.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:20px}
+.features{grid-template-columns:1fr 1fr}.card{padding:16px}
+}
+@media(max-width:390px){.features{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand">
+  <div class="logo">W</div>
+  <div><h1>wordly.</h1><p>GROW YOUR WORDS, GROW YOUR WORLD</p></div>
+ </div>
+ <div class="header-note">Your English Learning Space</div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+ <div class="nav-label">LEARNING</div>
+ <button class="nav-btn active" data-page="home"><span>⌂</span> Dashboard</button>
+ <button class="nav-btn" data-page="vocabulary"><span>▤</span> Vocabulary</button>
+ <button class="nav-btn" data-page="flashcards"><span>▣</span> Flashcards</button>
+ <button class="nav-btn" data-page="conversation"><span>◉</span> Conversations</button>
+ <button class="nav-btn" data-page="listening"><span>♫</span> Listening</button>
+ <div class="nav-label">PRACTICE</div>
+ <button class="nav-btn" data-page="grammar"><span>✎</span> Grammar</button>
+ <button class="nav-btn" data-page="quiz"><span>?</span> Mini Quiz</button>
+ <button class="nav-btn" data-page="progress"><span>↗</span> My Progress</button>
+</aside>
+
+<main>
+<section class="panel active" id="home">
+ <div class="hero">
+  <h2>Make English part of your everyday.</h2>
+  <p>Learn new words. Build confidence. Keep growing.</p>
+  <button onclick="showPage('vocabulary')">Explore Vocabulary →</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><small>Words learned</small><strong id="homeLearned">0</strong></div>
+  <div class="stat"><small>Quiz points</small><strong id="homePoints">0</strong></div>
+  <div class="stat"><small>Total words</small><strong id="totalWords">150+</strong></div>
+ </div>
+ <div class="heading"><h2>Your Learning Space</h2><small>Explore and practice</small></div>
+ <div class="features">
+  <div class="feature" onclick="showPage('vocabulary')"><div class="symbol">▤</div><b>Vocabulary</b><p>Discover useful words and meanings.</p></div>
+  <div class="feature" onclick="showPage('flashcards')"><div class="symbol">▣</div><b>Flashcards</b><p>Remember words with simple practice.</p></div>
+  <div class="feature" onclick="showPage('conversation')"><div class="symbol">◉</div><b>Conversations</b><p>Learn everyday English expressions.</p></div>
+  <div class="feature" onclick="showPage('listening')"><div class="symbol">♫</div><b>Listening</b><p>Listen to English sentences.</p></div>
+  <div class="feature" onclick="showPage('grammar')"><div class="symbol">✎</div><b>Grammar</b><p>Understand basic English grammar.</p></div>
+  <div class="feature" onclick="showPage('quiz')"><div class="symbol">?</div><b>Mini Quiz</b><p>Test what you have learned.</p></div>
+ </div>
+ <div class="heading"><h2>Daily Challenge</h2></div>
+ <div class="card">
+  <b style="font-size:13px;color:var(--navy)">Learn 5 new words</b>
+  <p class="subtitle" id="dailyText">0 / 5 words learned</p>
+  <div class="track"><div class="fill" id="dailyBar"></div></div>
+ </div>
+</section>
+
+<section class="panel" id="vocabulary">
+ <div class="card">
+  <h2>Vocabulary Library</h2>
+  <p class="subtitle">Explore 150+ English words with meanings and pronunciation.</p>
+  <div class="toolbar">
+   <input id="search" placeholder="Search words or meanings...">
+   <select id="category"><option value="All">All categories</option></select>
+  </div>
+  <p class="subtitle" id="wordCount">Loading vocabulary...</p>
+  <div class="word-list" id="wordList"></div>
+ </div>
+</section>
+
+<section class="panel" id="flashcards">
+ <div class="card">
+  <h2>Flashcards</h2>
+  <p class="subtitle">Guess the meaning, then reveal the answer.</p>
+  <div class="flashcard">
+   <div class="big-word" id="flashWord">Beautiful</div>
+   <p id="flashPron"></p>
+   <h3 id="flashMeaning" style="display:none"></h3>
+   <p id="flashCategory"></p>
+   <button class="listen-btn" onclick="speak(currentWord.word)">♫ Listen</button>
+  </div>
+  <div class="actions">
+   <button class="secondary" onclick="previousWord()">← Previous</button>
+   <button class="primary" onclick="reveal()">Show Meaning</button>
+   <button class="secondary" onclick="nextWord()">Next →</button>
+  </div>
+  <p id="flashNumber" style="text-align:center;color:var(--muted);font-size:11px"></p>
+  <div style="text-align:center;margin-top:15px"><button class="secondary" onclick="markLearned()">✓ I know this word</button></div>
+ </div>
+</section>
+
+<section class="panel" id="conversation">
+ <div class="card"><h2>Daily Conversations</h2><p class="subtitle">Useful expressions for everyday situations.</p><div id="conversationList"></div></div>
+</section>
+
+<section class="panel" id="listening">
+ <div class="card"><h2>Listening Practice</h2><p class="subtitle">Listen to each sentence and check the translation.</p><div id="listeningList"></div></div>
+</section>
+
+<section class="panel" id="grammar">
+ <div class="card"><h2>Grammar Basics</h2><p class="subtitle">Learn English grammar one topic at a time.</p><div id="grammarList"></div></div>
+</section>
+
+<section class="panel" id="quiz">
+ <div class="card"><h2>Mini Quiz</h2><p class="subtitle">Choose the correct Indonesian meaning.</p>
+  <div class="quiz-box">
+   <small id="quizNumber">QUESTION 1</small><h3 id="quizWord"></h3>
+   <div id="quizOptions"></div><div class="result" id="quizResult"></div>
+   <button class="primary" onclick="newQuiz()" style="margin-top:12px">Next Question →</button>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="progress">
+ <div class="card">
+  <h2>My Progress</h2><p class="subtitle">Every new word is a little achievement.</p>
+  <div class="stats">
+   <div class="stat"><small>Learned</small><strong id="progressLearned">0</strong></div>
+   <div class="stat"><small>Points</small><strong id="progressPoints">0</strong></div>
+   <div class="stat"><small>Completion</small><strong id="progressPercent">0%</strong></div>
+  </div>
+  <b style="font-size:13px;color:var(--navy)">Vocabulary progress</b>
+  <div class="track"><div class="fill" id="mainBar"></div></div>
+  <p id="progressText" class="subtitle"></p>
+  <b style="font-size:13px;color:var(--navy)">Learned words</b>
+  <p id="learnedList" class="subtitle"></p>
+  <button class="secondary" onclick="resetProgress()">Reset Progress</button>
+ </div>
+</section>
+</main>
+</div>
+<footer>WORDLY © 2026 · GROW YOUR WORDS, GROW YOUR WORLD.</footer>
+</div>
+
+<script>
+const raw = `
+hello|halo|heh-LOH|Daily Life
+goodbye|selamat tinggal|good-BAI|Daily Life
+please|tolong / silakan|pleez|Daily Life
+thank you|terima kasih|THANGK-yoo|Daily Life
+sorry|maaf|SOR-ee|Daily Life
+welcome|selamat datang|WEL-kəm|Daily Life
+morning|pagi|MOR-ning|Daily Life
+afternoon|siang / sore|af-ter-NOON|Daily Life
+evening|malam|EEV-ning|Daily Life
+night|malam|nait|Daily Life
+today|hari ini|too-DAY|Daily Life
+tomorrow|besok|tə-MOR-oh|Daily Life
+yesterday|kemarin|YES-ter-day|Daily Life
+always|selalu|AWL-wayz|Daily Life
+sometimes|kadang-kadang|SUM-taimz|Daily Life
+never|tidak pernah|NEV-er|Daily Life
+usually|biasanya|YOO-zhoo-uh-lee|Daily Life
+already|sudah|awl-RED-ee|Daily Life
+maybe|mungkin|MAY-bee|Daily Life
+together|bersama|tə-GETH-er|Daily Life
+happy|bahagia|HAP-ee|Feelings
+sad|sedih|sad|Feelings
+angry|marah|ANG-gree|Feelings
+afraid|takut|uh-FRAYD|Feelings
+excited|bersemangat|ik-SAI-tid|Feelings
+nervous|gugup|NER-vəs|Feelings
+worried|khawatir|WER-eed|Feelings
+confused|bingung|kən-FYOOZD|Feelings
+relaxed|santai|ri-LAKST|Feelings
+lonely|kesepian|LOHN-lee|Feelings
+proud|bangga|prowd|Feelings
+surprised|terkejut|ser-PRYZD|Feelings
+bored|bosan|bord|Feelings
+calm|tenang|kahm|Feelings
+hopeful|penuh harapan|HOHP-fəl|Feelings
+kind|baik hati|kaind|Personality
+friendly|ramah|FREND-lee|Personality
+honest|jujur|ON-ist|Personality
+shy|pemalu|shai|Personality
+brave|berani|brayv|Personality
+patient|sabar|PAY-shənt|Personality
+polite|sopan|pə-LAIT|Personality
+creative|kreatif|kree-AY-tiv|Personality
+curious|penasaran|KYUR-ee-əs|Personality
+quiet|pendiam|KWAI-it|Personality
+helpful|suka membantu|HELP-fəl|Personality
+careful|berhati-hati|KAIR-fəl|Personality
+confident|percaya diri|KON-fi-dənt|Personality
+lazy|malas|LAY-zee|Personality
+funny|lucu|FUN-ee|Personality
+house|rumah|hows|Places
+school|sekolah|skool|Places
+hospital|rumah sakit|HOS-pi-təl|Places
+library|perpustakaan|LAI-brer-ee|Places
+market|pasar|MAR-kit|Places
+restaurant|restoran|RES-tə-ront|Places
+office|kantor|AW-fis|Places
+garden|taman|GAR-dən|Places
+beach|pantai|beech|Places
+airport|bandara|AIR-port|Places
+kitchen|dapur|KITCH-ən|Places
+bedroom|kamar tidur|BED-room|Places
+village|desa|VIL-ij|Places
+city|kota|SIT-ee|Places
+country|negara|KUN-tree|Places
+rice|nasi|rais|Food
+bread|roti|bred|Food
+water|air|WAW-ter|Food
+chicken|ayam|CHIK-in|Food
+vegetable|sayuran|VEJ-tə-bəl|Food
+fruit|buah|froot|Food
+breakfast|sarapan|BREK-fəst|Food
+lunch|makan siang|lunch|Food
+dinner|makan malam|DIN-er|Food
+delicious|lezat|di-LISH-əs|Food
+sweet|manis|sweet|Food
+salty|asin|SAWL-tee|Food
+hungry|lapar|HUNG-gree|Food
+thirsty|haus|THERS-tee|Food
+snack|camilan|snak|Food
+learn|belajar|lern|Actions
+study|mempelajari|STUD-ee|Actions
+speak|berbicara|speek|Actions
+listen|mendengarkan|LIS-ən|Actions
+read|membaca|reed|Actions
+write|menulis|rait|Actions
+think|berpikir|thingk|Actions
+understand|memahami|un-der-STAND|Actions
+remember|mengingat|ri-MEM-ber|Actions
+forget|melupakan|fer-GET|Actions
+believe|percaya|bi-LEEV|Actions
+improve|meningkatkan|im-PROOV|Actions
+practice|berlatih|PRAK-tis|Actions
+create|membuat|kree-AYT|Actions
+choose|memilih|chooz|Actions
+beautiful|cantik / indah|BYOO-ti-fəl|Adjectives
+important|penting|im-POR-tənt|Adjectives
+difficult|sulit|DIF-i-kəlt|Adjectives
+easy|mudah|EE-zee|Adjectives
+interesting|menarik|IN-tres-ting|Adjectives
+different|berbeda|DIF-rənt|Adjectives
+special|istimewa|SPESH-əl|Adjectives
+comfortable|nyaman|KUMF-ter-bəl|Adjectives
+expensive|mahal|ik-SPEN-siv|Adjectives
+cheap|murah|cheep|Adjectives
+strong|kuat|strong|Adjectives
+weak|lemah|week|Adjectives
+simple|sederhana|SIM-pəl|Adjectives
+possible|mungkin|POS-i-bəl|Adjectives
+favorite|favorit|FAY-və-rit|Adjectives
+because|karena|bi-KAWZ|Extra Words
+although|meskipun|awl-THOH|Extra Words
+however|namun|how-EV-er|Extra Words
+before|sebelum|bi-FOR|Extra Words
+after|sesudah|AF-ter|Extra Words
+between|di antara|bi-TWEEN|Extra Words
+without|tanpa|wi-THOUT|Extra Words
+enough|cukup|i-NUF|Extra Words
+something|sesuatu|SUM-thing|Extra Words
+anything|apa pun|EN-ee-thing|Extra Words
+everyone|semua orang|EV-ree-wun|Extra Words
+someone|seseorang|SUM-wun|Extra Words
+everything|segala sesuatu|EV-ree-thing|Extra Words
+nothing|tidak ada|NUTH-ing|Extra Words
+perhaps|barangkali|per-HAPS|Extra Words
+morning routine|rutinitas pagi|MOR-ning roo-TEEN|Daily Life
+free time|waktu luang|free taim|Daily Life
+take care|jaga diri|tayk kair|Conversations
+no worries|tidak masalah|noh WUR-eez|Conversations
+sounds good|kedengarannya bagus|sowndz good|Conversations
+how are you|apa kabar|how ar yoo|Conversations
+I'm fine|aku baik-baik saja|aim fain|Conversations
+nice to meet you|senang bertemu denganmu|nais tə meet yoo|Conversations
+see you later|sampai jumpa nanti|see yoo LAY-ter|Conversations
+what's up|ada apa|wuts up|Conversations
+never mind|tidak apa-apa|NEV-er maind|Conversations
+good luck|semoga berhasil|good luk|Conversations
+keep going|teruslah berusaha|keep GOH-ing|Conversations
+well done|kerja bagus|wel dun|Conversations
+I agree|aku setuju|ai uh-GREE|Conversations
+I'm not sure|aku tidak yakin|aim not shoor|Conversations
+actually|sebenarnya|AK-choo-uh-lee|Extra Words
+probably|mungkin / barangkali|PROB-ə-blee|Extra Words
+quickly|dengan cepat|KWIK-lee|Extra Words
+slowly|dengan lambat|SLOH-lee|Extra Words
+carefully|dengan hati-hati|KAIR-fə-lee|Extra Words
+achieve|mencapai|uh-CHEEV|Actions
+adventure|petualangan|ad-VEN-cher|Extra Words
+advice|nasihat|ad-VAIS|Extra Words
+attention|perhatian|uh-TEN-shən|Extra Words
+available|tersedia|uh-VAY-lə-bəl|Adjectives
+balance|keseimbangan|BAL-əns|Extra Words
+challenge|tantangan|CHAL-inj|Extra Words
+choice|pilihan|chois|Extra Words
+decision|keputusan|di-SIZH-ən|Extra Words
+experience|pengalaman|ik-SPEER-ee-əns|Extra Words
+future|masa depan|FYOO-cher|Extra Words
+goal|tujuan|gohl|Extra Words
+habit|kebiasaan|HAB-it|Daily Life
+journey|perjalanan|JER-nee|Extra Words
+knowledge|pengetahuan|NOL-ij|Extra Words
+opportunity|kesempatan|op-er-TOO-ni-tee|Extra Words
+peaceful|damai|PEES-fəl|Feelings
+purpose|tujuan|PER-pəs|Extra Words
+relationship|hubungan|ri-LAY-shən-ship|Extra Words
+respect|menghormati|ri-SPEKT|Actions
+support|dukungan|sə-PORT|Extra Words
+valuable|berharga|VAL-yoo-ə-bəl|Adjectives
+`;
+
+const vocabulary = raw.trim().split("\n").map((line,index)=>{
+ const parts=line.split("|");
+ return {id:index,word:parts[0],meaning:parts[1],pron:parts[2],cat:parts[3]};
+});
+
+let learned=[];
+let points=0;
+try{
+ learned=JSON.parse(localStorage.getItem("wordlyV2Learned")||"[]");
+ points=Number(localStorage.getItem("wordlyV2Points")||0);
+ if(!Array.isArray(learned))learned=[];
+}catch(e){learned=[];points=0}
+
+let flashIndex=0;
+let quizCount=0;
+let quizAnswer="";
+let quizLocked=false;
+let currentWord=vocabulary[0];
+
+function showPage(id){
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="progress")updateProgress();
+ if(id==="vocabulary")renderVocabulary();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+function speak(text){
+ if(!window.speechSynthesis){alert("Speech is not supported in this browser.");return;}
+ window.speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance(text);
+ msg.lang="en-US";msg.rate=.85;
+ window.speechSynthesis.speak(msg);
+}
+function setupCategories(){
+ const select=document.getElementById("category");
+ [...new Set(vocabulary.map(w=>w.cat))].forEach(c=>select.add(new Option(c,c)));
+}
+function renderVocabulary(){
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ const cat=document.getElementById("category").value;
+ const items=vocabulary.filter(w=>(cat==="All"||w.cat===cat)&&(w.word.toLowerCase().includes(q)||w.meaning.toLowerCase().includes(q)));
+ document.getElementById("wordCount").textContent=items.length+" words found out of "+vocabulary.length;
+ const list=document.getElementById("wordList");
+ list.innerHTML="";
+ if(items.length===0){list.textContent="No words found. Try another search.";return;}
+ items.forEach(w=>{
+  const row=document.createElement("div");
+  row.className="word";
+  const info=document.createElement("div");
+  const word=document.createElement("b");
+  word.textContent=w.word;
+  const detail=document.createElement("small");
+  detail.textContent=w.meaning+" · "+w.pron;
+  info.append(word,detail);
+  const btn=document.createElement("button");
+  btn.textContent="♫";
+  btn.addEventListener("click",()=>speak(w.word));
+  row.append(info,btn);
+  list.appendChild(row);
+ });
+}
+document.getElementById("search").addEventListener("input",renderVocabulary);
+document.getElementById("category").addEventListener("change",renderVocabulary);
+
+function renderFlash(){
+ currentWord=vocabulary[flashIndex];
+ document.getElementById("flashWord").textContent=currentWord.word;
+ document.getElementById("flashPron").textContent=currentWord.pron;
+ document.getElementById("flashMeaning").textContent=currentWord.meaning;
+ document.getElementById("flashMeaning").style.display="none";
+ document.getElementById("flashCategory").textContent=currentWord.cat;
+ document.getElementById("flashNumber").textContent=(flashIndex+1)+" / "+vocabulary.length;
+}
+function reveal(){document.getElementById("flashMeaning").style.display="block";}
+function nextWord(){flashIndex=(flashIndex+1)%vocabulary.length;renderFlash();}
+function previousWord(){flashIndex=(flashIndex-1+vocabulary.length)%vocabulary.length;renderFlash();}
+function markLearned(){
+ if(!learned.includes(currentWord.id)){
+  learned.push(currentWord.id);save();updateStats();alert("Great job! Word saved.");
+ }else alert("You have already learned this word.");
+ nextWord();
+}
+function save(){
+ localStorage.setItem("wordlyV2Learned",JSON.stringify(learned));
+ localStorage.setItem("wordlyV2Points",String(points));
+}
+function updateStats(){
+ document.getElementById("homeLearned").textContent=learned.length;
+ document.getElementById("homePoints").textContent=points;
+ document.getElementById("totalWords").textContent=vocabulary.length;
+ const daily=Math.min(learned.length,5);
+ document.getElementById("dailyBar").style.width=(daily/5*100)+"%";
+ document.getElementById("dailyText").textContent=daily+" / 5 words learned";
+ updateProgress();
+}
+function updateProgress(){
+ const percent=Math.round(learned.length/vocabulary.length*100);
+ document.getElementById("progressLearned").textContent=learned.length;
+ document.getElementById("progressPoints").textContent=points;
+ document.getElementById("progressPercent").textContent=percent+"%";
+ document.getElementById("mainBar").style.width=percent+"%";
+ document.getElementById("progressText").textContent=learned.length+" of "+vocabulary.length+" words learned.";
+ document.getElementById("learnedList").textContent=learned.length?vocabulary.filter(w=>learned.includes(w.id)).map(w=>w.word).join(" · "):"You haven't learned any words yet.";
+}
+function resetProgress(){
+ if(confirm("Reset your learning progress?")){
+  learned=[];points=0;save();updateStats();
+ }
+}
+
+const conversations=[
+["Meeting someone","Hi! What's your name?","My name is Anna. Nice to meet you!","Nice to meet you too!","Hai! Siapa namamu?","Namaku Anna. Senang bertemu denganmu!"],
+["At a cafe","Can I have a cup of coffee, please?","Of course. Anything else?","That's all, thank you.","Boleh saya pesan secangkir kopi?","Tentu. Ada lagi?"],
+["Making friends","What do you like to do?","I like watching movies and reading books.","That sounds interesting!","Apa yang kamu suka lakukan?","Aku suka menonton film dan membaca buku."],
+["Asking for help","Excuse me, can you help me?","Sure! What do you need?","Thank you so much.","Permisi, bisakah kamu membantuku?","Tentu! Apa yang kamu butuhkan?"],
+["Talking about hobbies","What is your hobby?","I enjoy playing guitar.","That's cool!","Apa hobimu?","Aku suka bermain gitar."],
+["Saying goodbye","I have to go now.","Okay, take care!","See you tomorrow!","Aku harus pergi sekarang.","Oke, jaga diri!"]
+];
+document.getElementById("conversationList").innerHTML=conversations.map(c=>`
+<div class="lesson"><b>${c[0]}</b><div class="conversation"><strong>A:</strong> ${c[1]}<br><strong>B:</strong> ${c[2]}<br><strong>A:</strong> ${c[3]}</div><p>${c[4]}<br>${c[5]}</p><button class="listen-btn" onclick="speak(${JSON.stringify(c[1]+" "+c[2]+" "+c[3])})">♫ Listen</button></div>`).join("");
+
+const listening=[
+["Good morning! How did you sleep?","Selamat pagi! Bagaimana tidurmu?"],
+["I would like to learn something new today.","Aku ingin mempelajari sesuatu yang baru hari ini."],
+["Could you please speak more slowly?","Bisakah kamu berbicara lebih pelan?"],
+["I'm trying my best to improve my English.","Aku sedang berusaha sebaik mungkin untuk meningkatkan bahasa Inggrisku."],
+["It was nice talking to you.","Senang berbicara denganmu."],
+["Don't be afraid of making mistakes.","Jangan takut membuat kesalahan."],
+["Every little step matters.","Setiap langkah kecil itu berarti."],
+["What do you usually do in your free time?","Apa yang biasanya kamu lakukan di waktu luang?"],
+["I hope you have a wonderful day.","Aku harap harimu menyenangkan."],
+["Let's practice English together.","Ayo berlatih bahasa Inggris bersama."]
+];
+document.getElementById("listeningList").innerHTML=listening.map((x,i)=>`
+<div class="lesson"><b>Sentence ${i+1}</b><p style="color:var(--text)">${x[0]}</p><button class="listen-btn" onclick="speak(${JSON.stringify(x[0])})">♫ Play sentence</button><details style="margin-top:12px"><summary style="font-size:12px;color:var(--blue);cursor:pointer">Show translation</summary><p>${x[1]}</p></details></div>`).join("");
+
+const grammar=[
+["1. Subject + Verb","A basic English sentence usually starts with a subject followed by a verb.","I study. = Aku belajar.<br>She smiles. = Dia tersenyum."],
+["2. To Be: Am, Is, Are","Use am with I, is with he/she/it, and are with you/we/they.","I am happy.<br>She is kind.<br>They are students."],
+["3. Simple Present Tense","Use this tense for habits, routines, and facts. Add -s or -es for he, she, and it.","I drink water every day.<br>She reads a book."],
+["4. Present Continuous","Use am/is/are + verb-ing for an action happening now.","I am studying.<br>They are playing."],
+["5. Simple Past Tense","Use the past form of a verb for completed actions in the past.","I watched a movie yesterday.<br>She went to school."],
+["6. Simple Future","Use will + base verb to talk about the future.","I will learn English.<br>They will come tomorrow."],
+["7. Articles: A, An, The","A and an introduce singular nouns. The refers to something specific.","a book, an apple, the sun."],
+["8. Pronouns","Pronouns replace nouns: I, you, he, she, it, we, they.","She is my friend.<br>They are happy."],
+["9. Prepositions","Prepositions show relationships such as place and time.","in the room, on the table, at school."],
+["10. Negative Sentences","Use do not / does not for simple present negatives.","I do not know.<br>She does not like coffee."]
+];
+document.getElementById("grammarList").innerHTML=grammar.map(g=>`<div class="lesson"><b>${g[0]}</b><p>${g[1]}</p><p style="color:#347FC5">${g[2]}</p></div>`).join("");
+
+function newQuiz(){
+ quizLocked=false;quizCount++;
+ const w=vocabulary[Math.floor(Math.random()*vocabulary.length)];
+ quizAnswer=w.meaning;
+ const wrong=vocabulary.filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.meaning);
+ const options=[...wrong,w.meaning].sort(()=>Math.random()-.5);
+ document.getElementById("quizNumber").textContent="QUESTION "+quizCount;
+ document.getElementById("quizWord").textContent=w.word;
+ document.getElementById("quizResult").textContent="";
+ const box=document.getElementById("quizOptions");box.innerHTML="";
+ options.forEach(o=>{
+  const btn=document.createElement("button");btn.className="option";btn.textContent=o;
+  btn.addEventListener("click",()=>checkAnswer(btn));box.appendChild(btn);
+ });
+}
+function checkAnswer(btn){
+ if(quizLocked)return;
+ quizLocked=true;
+ if(btn.textContent===quizAnswer){
+  btn.style.borderColor="#36A985";btn.style.background="#EFFAF5";
+  document.getElementById("quizResult").textContent="Correct! Great job!";
+  document.getElementById("quizResult").style.color="#24966F";
+  points+=10;save();updateStats();
+ }else{
+  btn.style.borderColor="#E28A8A";btn.style.background="#FFF5F5";
+  document.getElementById("quizResult").textContent="Not quite! Correct answer: "+quizAnswer;
+  document.getElementById("quizResult").style.color="#C65C5C";
+ }
+}
+
+setupCategories();
+renderVocabulary();
+renderFlash();
+newQuiz();
+updateStats();
+</script>
+</body>
+</html>
