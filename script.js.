@@ -1,22 +1,22 @@
 
 function speak(text) {
   if (!("speechSynthesis" in window)) {
-    alert("Speech is not supported by this browser.");
+    alert("Your browser does not support speech.");
     return;
   }
 
-  const speech = window.speechSynthesis;
-  speech.cancel();
+  const synth = window.speechSynthesis;
+  synth.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "en-US";
   utterance.rate = 0.85;
   utterance.pitch = 1;
 
-  speech.speak(utterance);
+  synth.resume();
+  synth.speak(utterance);
 }
 
-// Test voice
 function testVoice() {
   speak("Hello! Welcome to Wordly. Let's learn English together.");
 }
