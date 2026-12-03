@@ -546,7 +546,7 @@ const conversations=[
 ["Saying goodbye","I have to go now.","Okay, take care!","See you tomorrow!","Aku harus pergi sekarang.","Oke, jaga diri!"]
 ];
 document.getElementById("conversationList").innerHTML=conversations.map(c=>`
-<div class="lesson"><b>${c[0]}</b><div class="conversation"><strong>A:</strong> ${c[1]}<br><strong>B:</strong> ${c[2]}<br><strong>A:</strong> ${c[3]}</div><p>${c[4]}<br>${c[5]}</p><button class="listen-btn" onclick="window.speak(${JSON.stringify(c[1]+" "+c[2]+" "+c[3])})">♫ Listen</button></div>`).join("");
+<div class="lesson"><b>${c[0]}</b><div class="conversation"><strong>A:</strong> ${c[1]}<br><strong>B:</strong> ${c[2]}<br><strong>A:</strong> ${c[3]}</div><p>${c[4]}<br>${c[5]}</p><button class="listen-btn" onclick="speak(${JSON.stringify(c[1]+" "+c[2]+" "+c[3])})">♫ Listen</button></div>`).join("");
 
 const listening=[
 ["Good morning! How did you sleep?","Selamat pagi! Bagaimana tidurmu?"],
@@ -561,7 +561,7 @@ const listening=[
 ["Let's practice English together.","Ayo berlatih bahasa Inggris bersama."]
 ];
 document.getElementById("listeningList").innerHTML=listening.map((x,i)=>`
-<div class="lesson"><b>Sentence ${i+1}</b><p style="color:var(--text)">${x[0]}</p><button class="listen-btn" onclick="window.speak(${JSON.stringify(x[0])})">♫ Play sentence</button><details style="margin-top:12px"><summary style="font-size:12px;color:var(--blue);cursor:pointer">Show translation</summary><p>${x[1]}</p></details></div>`).join("");
+<div class="lesson"><b>Sentence ${i+1}</b><p style="color:var(--text)">${x[0]}</p><button class="listen-btn" onclick="speak(${JSON.stringify(x[0])})">♫ Play sentence</button><details style="margin-top:12px"><summary style="font-size:12px;color:var(--blue);cursor:pointer">Show translation</summary><p>${x[1]}</p></details></div>`).join("");
 
 const grammar=[
 ["1. Subject + Verb","A basic English sentence usually starts with a subject followed by a verb.","I study. = Aku belajar.<br>She smiles. = Dia tersenyum."],
