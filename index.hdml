@@ -7,11 +7,22 @@
 <title>Wordly — English Learning</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--blue:#4A90E2;--navy:#17365D;--bg:#F6F8FC;--soft:#EDF4FC;--text:#34445A;--muted:#8997A9;--line:#E9EEF5}
+
+:root {
+  --blue:#4A90E2;
+  --navy:#17365D;
+  --bg:#F6F8FC;
+  --soft:#EDF4FC;
+  --text:#34445A;
+  --muted:#8997A9;
+  --line:#E9EEF5;
+}
+
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
+
 .app{max-width:1180px;margin:auto;padding:25px}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
 .brand{display:flex;align-items:center;gap:11px}
@@ -19,60 +30,73 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .brand h1{font:800 23px Manrope;color:var(--navy);margin:0}
 .brand p{font-size:10px;letter-spacing:1.3px;color:var(--muted);margin:2px 0 0}
 .header-note{font-size:12px;color:var(--muted)}
+
 .layout{display:grid;grid-template-columns:205px 1fr;gap:23px}
 .sidebar{background:white;border:1px solid var(--line);border-radius:18px;padding:14px;height:max-content;position:sticky;top:15px}
 .nav-label{font-size:10px;letter-spacing:1.5px;color:#A5B0BF;font-weight:800;margin:15px 10px 8px}
 .nav-btn{display:block;width:100%;border:0;background:transparent;color:#78889D;text-align:left;padding:11px 12px;border-radius:10px;margin:3px 0;font-size:12px;font-weight:600}
 .nav-btn span{display:inline-block;width:27px}
 .nav-btn:hover,.nav-btn.active{background:var(--soft);color:var(--navy)}
+
 main{min-width:0}
 .panel{display:none}
 .panel.active{display:block}
+
 .hero{background:linear-gradient(115deg,#17365D,#3C80C5);padding:30px;border-radius:20px;color:white;position:relative;overflow:hidden;margin-bottom:19px}
 .hero:after{content:"W";position:absolute;right:35px;top:-58px;font:800 210px Manrope;color:#FFFFFF12}
 .hero h2{font:700 25px Manrope;margin:0 0 10px;position:relative;z-index:1}
 .hero p{font-size:13px;color:#DCEBFA;margin:0 0 20px;position:relative;z-index:1}
 .hero button{background:white;border:0;color:var(--navy);padding:11px 17px;border-radius:9px;font-size:12px;font-weight:700;position:relative;z-index:1}
+
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
 .stat{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}
 .stat small{font-size:11px;color:var(--muted)}
 .stat strong{display:block;font:700 23px Manrope;color:var(--navy);margin-top:7px}
+
 .heading{display:flex;align-items:center;justify-content:space-between;margin:24px 0 13px}
 .heading h2{font:700 17px Manrope;color:var(--navy);margin:0}
 .heading small{font-size:11px;color:var(--muted)}
+
 .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .feature{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;cursor:pointer}
 .feature:hover{border-color:#B7D5F3}
 .feature .symbol{font-size:20px;color:var(--blue);margin-bottom:12px}
 .feature b{display:block;font-size:13px;color:var(--navy)}
 .feature p{font-size:11px;color:var(--muted);line-height:1.6;margin:6px 0 0}
+
 .card{background:white;border:1px solid var(--line);border-radius:18px;padding:23px}
 .card h2{font:700 20px Manrope;color:var(--navy);margin:0 0 6px}
 .subtitle{font-size:12px;color:var(--muted);margin:0 0 20px;line-height:1.7}
+
 .toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 input,select{border:1px solid var(--line);border-radius:10px;background:#FBFCFE;padding:11px 12px;color:var(--text);outline:none;font-size:12px}
 input:focus,select:focus{border-color:var(--blue)}
 .toolbar input{flex:1;min-width:150px}
+
 .word-list{display:flex;flex-direction:column}
 .word{display:flex;align-items:center;justify-content:space-between;padding:13px 9px;border-bottom:1px solid #F0F3F7;gap:10px}
 .word:last-child{border-bottom:0}
 .word b{display:block;font-size:13px;color:var(--navy)}
 .word small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
 .word button,.listen-btn{border:0;background:var(--soft);color:#397FC4;border-radius:9px;padding:8px 11px;font-size:12px}
+
 .flashcard{background:#F4F8FD;border:1px solid #E4EDF8;border-radius:16px;padding:38px 15px;text-align:center;margin:15px 0}
 .big-word{font:700 30px Manrope;color:var(--navy)}
 .flashcard p{font-size:12px;color:var(--muted)}
 .flashcard h3{font-size:16px;color:var(--blue)}
+
 .actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
 .primary,.secondary{border:0;border-radius:9px;padding:11px 15px;font-size:12px;font-weight:700}
 .primary{background:var(--blue);color:white}
 .secondary{background:var(--soft);color:var(--navy)}
+
 .lesson{border-bottom:1px solid var(--line);padding:15px 3px}
 .lesson:last-child{border:0}
 .lesson b{font-size:13px;color:var(--navy)}
 .lesson p{font-size:12px;color:var(--muted);line-height:1.8}
 .conversation{background:#F6F9FD;border-radius:11px;padding:14px;font-size:12px;line-height:2;margin-top:10px}
 .conversation strong{color:#347FC5}
+
 .quiz-box{background:#F6F9FD;border-radius:15px;padding:19px}
 .quiz-box h3{font:700 20px Manrope;color:var(--navy)}
 .option{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:9px;padding:12px;margin:7px 0;font-size:12px;color:var(--text)}
@@ -80,146 +104,190 @@ input:focus,select:focus{border-color:var(--blue)}
 .result{font-size:12px;font-weight:700;margin-top:13px}
 .track{height:8px;background:#EAF0F6;border-radius:20px;overflow:hidden;margin:12px 0}
 .fill{height:100%;background:var(--blue);width:0;transition:.3s}
+
 footer{text-align:center;font-size:11px;color:#A0ACBA;padding:30px}
+
 @media(max-width:700px){
-.app{padding:14px}.layout{grid-template-columns:1fr;gap:15px}
-.sidebar{position:static;display:flex;overflow-x:auto;gap:3px;padding:7px}
-.nav-label{display:none}.nav-btn{white-space:nowrap;width:auto;padding:10px}
-.nav-btn span{width:auto;margin-right:5px}.header-note{display:none}
-.hero{padding:24px}.hero h2{font-size:21px}.hero:after{right:0;font-size:150px}
-.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:20px}
-.features{grid-template-columns:1fr 1fr}.card{padding:16px}
+  .app{padding:14px}
+  .layout{grid-template-columns:1fr;gap:15px}
+  .sidebar{position:static;display:flex;overflow-x:auto;gap:3px;padding:7px}
+  .nav-label{display:none}
+  .nav-btn{white-space:nowrap;width:auto;padding:10px}
+  .nav-btn span{width:auto;margin-right:5px}
+  .header-note{display:none}
+  .hero{padding:24px}
+  .hero h2{font-size:21px}
+  .hero:after{right:0;font-size:150px}
+  .stats{gap:7px}
+  .stat{padding:12px}
+  .stat strong{font-size:20px}
+  .features{grid-template-columns:1fr 1fr}
+  .card{padding:16px}
 }
-@media(max-width:390px){.features{grid-template-columns:1fr}}
+@media(max-width:390px){
+  .features{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <header>
- <div class="brand">
-  <div class="logo">W</div>
-  <div><h1>wordly.</h1><p>GROW YOUR WORDS, GROW YOUR WORLD</p></div>
- </div>
- <div class="header-note">Your English Learning Space</div>
+  <div class="brand">
+    <div class="logo">W</div>
+    <div>
+      <h1>wordly.</h1>
+      <p>GROW YOUR WORDS, GROW YOUR WORLD</p>
+    </div>
+  </div>
+  <div class="header-note">Your English Learning Space</div>
 </header>
 
 <div class="layout">
+
 <aside class="sidebar">
- <div class="nav-label">LEARNING</div>
- <button class="nav-btn active" data-page="home"><span>⌂</span> Dashboard</button>
- <button class="nav-btn" data-page="vocabulary"><span>▤</span> Vocabulary</button>
- <button class="nav-btn" data-page="flashcards"><span>▣</span> Flashcards</button>
- <button class="nav-btn" data-page="conversation"><span>◉</span> Conversations</button>
- <button class="nav-btn" data-page="listening"><span>♫</span> Listening</button>
- <div class="nav-label">PRACTICE</div>
- <button class="nav-btn" data-page="grammar"><span>✎</span> Grammar</button>
- <button class="nav-btn" data-page="quiz"><span>?</span> Mini Quiz</button>
- <button class="nav-btn" data-page="progress"><span>↗</span> My Progress</button>
+  <div class="nav-label">LEARNING</div>
+  <button class="nav-btn active" data-page="home"><span>⌂</span> Dashboard</button>
+  <button class="nav-btn" data-page="vocabulary"><span>▤</span> Vocabulary</button>
+  <button class="nav-btn" data-page="flashcards"><span>▣</span> Flashcards</button>
+  <button class="nav-btn" data-page="conversation"><span>◉</span> Conversations</button>
+  <button class="nav-btn" data-page="listening"><span>♫</span> Listening</button>
+  <div class="nav-label">PRACTICE</div>
+  <button class="nav-btn" data-page="grammar"><span>✎</span> Grammar</button>
+  <button class="nav-btn" data-page="quiz"><span>?</span> Mini Quiz</button>
+  <button class="nav-btn" data-page="progress"><span>↗</span> My Progress</button>
 </aside>
 
 <main>
+
 <section class="panel active" id="home">
- <div class="hero">
-  <h2>Make English part of your everyday.</h2>
-  <p>Learn new words. Build confidence. Keep growing.</p>
-  <button onclick="showPage('vocabulary')">Explore Vocabulary →</button>
- </div>
- <div class="stats">
-  <div class="stat"><small>Words learned</small><strong id="homeLearned">0</strong></div>
-  <div class="stat"><small>Quiz points</small><strong id="homePoints">0</strong></div>
-  <div class="stat"><small>Total words</small><strong id="totalWords">150+</strong></div>
- </div>
- <div class="heading"><h2>Your Learning Space</h2><small>Explore and practice</small></div>
- <div class="features">
-  <div class="feature" onclick="showPage('vocabulary')"><div class="symbol">▤</div><b>Vocabulary</b><p>Discover useful words and meanings.</p></div>
-  <div class="feature" onclick="showPage('flashcards')"><div class="symbol">▣</div><b>Flashcards</b><p>Remember words with simple practice.</p></div>
-  <div class="feature" onclick="showPage('conversation')"><div class="symbol">◉</div><b>Conversations</b><p>Learn everyday English expressions.</p></div>
-  <div class="feature" onclick="showPage('listening')"><div class="symbol">♫</div><b>Listening</b><p>Listen to English sentences.</p></div>
-  <div class="feature" onclick="showPage('grammar')"><div class="symbol">✎</div><b>Grammar</b><p>Understand basic English grammar.</p></div>
-  <div class="feature" onclick="showPage('quiz')"><div class="symbol">?</div><b>Mini Quiz</b><p>Test what you have learned.</p></div>
- </div>
- <div class="heading"><h2>Daily Challenge</h2></div>
- <div class="card">
-  <b style="font-size:13px;color:var(--navy)">Learn 5 new words</b>
-  <p class="subtitle" id="dailyText">0 / 5 words learned</p>
-  <div class="track"><div class="fill" id="dailyBar"></div></div>
- </div>
+  <div class="hero">
+    <h2>Make English part of your everyday.</h2>
+    <p>Learn new words. Build confidence. Keep growing.</p>
+    <button onclick="showPage('vocabulary')">Explore Vocabulary →</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><small>Words learned</small><strong id="homeLearned">0</strong></div>
+    <div class="stat"><small>Quiz points</small><strong id="homePoints">0</strong></div>
+    <div class="stat"><small>Total words</small><strong id="totalWords">0</strong></div>
+  </div>
+
+  <div class="heading"><h2>Your Learning Space</h2><small>Explore and practice</small></div>
+
+  <div class="features">
+    <div class="feature" onclick="showPage('vocabulary')"><div class="symbol">▤</div><b>Vocabulary</b><p>Discover useful words and meanings.</p></div>
+    <div class="feature" onclick="showPage('flashcards')"><div class="symbol">▣</div><b>Flashcards</b><p>Remember words with simple practice.</p></div>
+    <div class="feature" onclick="showPage('conversation')"><div class="symbol">◉</div><b>Conversations</b><p>Learn everyday English expressions.</p></div>
+    <div class="feature" onclick="showPage('listening')"><div class="symbol">♫</div><b>Listening</b><p>Listen to English sentences.</p></div>
+    <div class="feature" onclick="showPage('grammar')"><div class="symbol">✎</div><b>Grammar</b><p>Understand basic English grammar.</p></div>
+    <div class="feature" onclick="showPage('quiz')"><div class="symbol">?</div><b>Mini Quiz</b><p>Test what you have learned.</p></div>
+  </div>
+
+  <div class="heading"><h2>Daily Challenge</h2></div>
+  <div class="card">
+    <b style="font-size:13px;color:var(--navy)">Learn 5 new words</b>
+    <p class="subtitle" id="dailyText">0 / 5 words learned</p>
+    <div class="track"><div class="fill" id="dailyBar"></div></div>
+  </div>
 </section>
 
 <section class="panel" id="vocabulary">
- <div class="card">
-  <h2>Vocabulary Library</h2>
-  <p class="subtitle">Explore 150+ English words with meanings and pronunciation.</p>
-  <div class="toolbar">
-   <input id="search" placeholder="Search words or meanings...">
-   <select id="category"><option value="All">All categories</option></select>
+  <div class="card">
+    <h2>Vocabulary Library</h2>
+    <p class="subtitle">Explore English words with meanings and pronunciation.</p>
+    <div class="toolbar">
+      <input id="search" placeholder="Search words or meanings...">
+      <select id="category"><option value="All">All categories</option></select>
+    </div>
+    <p class="subtitle" id="wordCount">Loading vocabulary...</p>
+    <div class="word-list" id="wordList"></div>
   </div>
-  <p class="subtitle" id="wordCount">Loading vocabulary...</p>
-  <div class="word-list" id="wordList"></div>
- </div>
 </section>
 
 <section class="panel" id="flashcards">
- <div class="card">
-  <h2>Flashcards</h2>
-  <p class="subtitle">Guess the meaning, then reveal the answer.</p>
-  <div class="flashcard">
-   <div class="big-word" id="flashWord">Beautiful</div>
-   <p id="flashPron"></p>
-   <h3 id="flashMeaning" style="display:none"></h3>
-   <p id="flashCategory"></p>
-   <button class="listen-btn" onclick="speak(currentWord.word)">♫ Listen</button>
+  <div class="card">
+    <h2>Flashcards</h2>
+    <p class="subtitle">Guess the meaning, then reveal the answer.</p>
+    <div class="flashcard">
+      <div class="big-word" id="flashWord">Beautiful</div>
+      <p id="flashPron"></p>
+      <h3 id="flashMeaning" style="display:none"></h3>
+      <p id="flashCategory"></p>
+      <button class="listen-btn" id="flashListen">♫ Listen</button>
+    </div>
+    <div class="actions">
+      <button class="secondary" onclick="previousWord()">← Previous</button>
+      <button class="primary" onclick="reveal()">Show Meaning</button>
+      <button class="secondary" onclick="nextWord()">Next →</button>
+    </div>
+    <p id="flashNumber" style="text-align:center;color:var(--muted);font-size:11px"></p>
+    <div style="text-align:center;margin-top:15px">
+      <button class="secondary" onclick="markLearned()">✓ I know this word</button>
+    </div>
   </div>
-  <div class="actions">
-   <button class="secondary" onclick="previousWord()">← Previous</button>
-   <button class="primary" onclick="reveal()">Show Meaning</button>
-   <button class="secondary" onclick="nextWord()">Next →</button>
-  </div>
-  <p id="flashNumber" style="text-align:center;color:var(--muted);font-size:11px"></p>
-  <div style="text-align:center;margin-top:15px"><button class="secondary" onclick="markLearned()">✓ I know this word</button></div>
- </div>
 </section>
 
 <section class="panel" id="conversation">
- <div class="card"><h2>Daily Conversations</h2><p class="subtitle">Useful expressions for everyday situations.</p><div id="conversationList"></div></div>
+  <div class="card">
+    <h2>Daily Conversations</h2>
+    <p class="subtitle">Useful expressions for everyday situations.</p>
+    <div id="conversationList"></div>
+  </div>
 </section>
 
 <section class="panel" id="listening">
- <div class="card"><h2>Listening Practice</h2><p class="subtitle">Listen to each sentence and check the translation.</p><div id="listeningList"></div></div>
+  <div class="card">
+    <h2>Listening Practice</h2>
+    <p class="subtitle">Listen to each sentence and check the translation.</p>
+    <div id="listeningList"></div>
+  </div>
 </section>
 
 <section class="panel" id="grammar">
- <div class="card"><h2>Grammar Basics</h2><p class="subtitle">Learn English grammar one topic at a time.</p><div id="grammarList"></div></div>
+  <div class="card">
+    <h2>Grammar Basics</h2>
+    <p class="subtitle">Learn English grammar one topic at a time.</p>
+    <div id="grammarList"></div>
+  </div>
 </section>
 
 <section class="panel" id="quiz">
- <div class="card"><h2>Mini Quiz</h2><p class="subtitle">Choose the correct Indonesian meaning.</p>
-  <div class="quiz-box">
-   <small id="quizNumber">QUESTION 1</small><h3 id="quizWord"></h3>
-   <div id="quizOptions"></div><div class="result" id="quizResult"></div>
-   <button class="primary" onclick="newQuiz()" style="margin-top:12px">Next Question →</button>
+  <div class="card">
+    <h2>Mini Quiz</h2>
+    <p class="subtitle">Choose the correct Indonesian meaning.</p>
+    <div class="quiz-box">
+      <small id="quizNumber">QUESTION 1</small>
+      <h3 id="quizWord"></h3>
+      <div id="quizOptions"></div>
+      <div class="result" id="quizResult"></div>
+      <button class="primary" onclick="newQuiz()" style="margin-top:12px">Next Question →</button>
+    </div>
   </div>
- </div>
 </section>
 
 <section class="panel" id="progress">
- <div class="card">
-  <h2>My Progress</h2><p class="subtitle">Every new word is a little achievement.</p>
-  <div class="stats">
-   <div class="stat"><small>Learned</small><strong id="progressLearned">0</strong></div>
-   <div class="stat"><small>Points</small><strong id="progressPoints">0</strong></div>
-   <div class="stat"><small>Completion</small><strong id="progressPercent">0%</strong></div>
+  <div class="card">
+    <h2>My Progress</h2>
+    <p class="subtitle">Every new word is a little achievement.</p>
+    <div class="stats">
+      <div class="stat"><small>Learned</small><strong id="progressLearned">0</strong></div>
+      <div class="stat"><small>Points</small><strong id="progressPoints">0</strong></div>
+      <div class="stat"><small>Completion</small><strong id="progressPercent">0%</strong></div>
+    </div>
+    <b style="font-size:13px;color:var(--navy)">Vocabulary progress</b>
+    <div class="track"><div class="fill" id="mainBar"></div></div>
+    <p id="progressText" class="subtitle"></p>
+    <b style="font-size:13px;color:var(--navy)">Learned words</b>
+    <p id="learnedList" class="subtitle"></p>
+    <button class="secondary" onclick="resetProgress()">Reset Progress</button>
   </div>
-  <b style="font-size:13px;color:var(--navy)">Vocabulary progress</b>
-  <div class="track"><div class="fill" id="mainBar"></div></div>
-  <p id="progressText" class="subtitle"></p>
-  <b style="font-size:13px;color:var(--navy)">Learned words</b>
-  <p id="learnedList" class="subtitle"></p>
-  <button class="secondary" onclick="resetProgress()">Reset Progress</button>
- </div>
 </section>
+
 </main>
 </div>
+
 <footer>WORDLY © 2026 · GROW YOUR WORDS, GROW YOUR WORLD.</footer>
 </div>
 
@@ -396,17 +464,27 @@ valuable|berharga|VAL-yoo-ə-bəl|Adjectives
 `;
 
 const vocabulary = raw.trim().split("\n").map((line,index)=>{
- const parts=line.split("|");
- return {id:index,word:parts[0],meaning:parts[1],pron:parts[2],cat:parts[3]};
+  const parts=line.split("|");
+  return {
+    id:index,
+    word:parts[0],
+    meaning:parts[1],
+    pron:parts[2],
+    cat:parts[3]
+  };
 });
 
 let learned=[];
 let points=0;
+
 try{
- learned=JSON.parse(localStorage.getItem("wordlyV2Learned")||"[]");
- points=Number(localStorage.getItem("wordlyV2Points")||0);
- if(!Array.isArray(learned))learned=[];
-}catch(e){learned=[];points=0}
+  learned=JSON.parse(localStorage.getItem("wordlyV2Learned")||"[]");
+  points=Number(localStorage.getItem("wordlyV2Points")||0);
+  if(!Array.isArray(learned))learned=[];
+}catch(e){
+  learned=[];
+  points=0;
+}
 
 let flashIndex=0;
 let quizCount=0;
@@ -414,19 +492,14 @@ let quizAnswer="";
 let quizLocked=false;
 let currentWord=vocabulary[0];
 
+/* PAGE NAVIGATION */
 function showPage(id){
- document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- if(id==="progress")updateProgress();
- if(id==="vocabulary")renderVocabulary();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
 
-function speak(text){
- if(!window.speechSynthesis){alert("Speech is not supported in this browser.");return;}
- window.speechSynthesis.cancel();
- const msg=new SpeechSynthesisUtterance(text);
- msg.lang="en-US";msg.rate=.85;
- window.speechSynt
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===id);
+  });
+
+  if(id==="progress")updateProgress();
+  if(id==
